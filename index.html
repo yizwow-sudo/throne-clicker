@@ -25,6 +25,14 @@
         <span id="rate-value">0</span>
         <small>Власти / сек</small>
       </div>
+      <div class="stat">
+        <span id="houses-count-value">0/7</span>
+        <small>Домов в союзе</small>
+      </div>
+      <div class="stat">
+        <span id="awakenings-value">0</span>
+        <small>Пробуждений</small>
+      </div>
     </div>
   </header>
 
@@ -58,6 +66,7 @@
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="generators" role="tab" aria-selected="true">Приближённые</button>
         <button class="tab-btn" data-tab="upgrades" role="tab" aria-selected="false">Указы</button>
+        <button class="tab-btn" data-tab="houses" role="tab" aria-selected="false">Дома</button>
       </div>
 
       <div id="tab-generators" class="tab-content active">
@@ -67,9 +76,22 @@
       <div id="tab-upgrades" class="tab-content">
         <div id="upgrades-list" class="cards-list"></div>
       </div>
+
+      <div id="tab-houses" class="tab-content">
+        <div id="houses-list" class="cards-list"></div>
+        <div id="awaken-box" class="awaken-box"></div>
+      </div>
     </aside>
 
   </main>
+
+  <div id="house-overlay" class="house-overlay hidden">
+    <div class="overlay-panel">
+      <h2 id="overlay-title">Выберите свой первый Дом</h2>
+      <p id="overlay-subtitle" class="overlay-subtitle">Бонус выбранного Дома будет действовать всю игру.</p>
+      <div id="overlay-houses-list" class="overlay-houses-list"></div>
+    </div>
+  </div>
 
   <footer class="footer">
     <button id="reset-btn" class="reset-btn">Сбросить прогресс</button>

@@ -11,6 +11,10 @@
   --lannister: #d4af37;
   --targaryen: #8b0000;
   --nightswatch: #3a3a3a;
+  --baratheon: #f2b705;
+  --tyrell: #4c7a3d;
+  --greyjoy: #355e63;
+  --martell: #c1440e;
   --card-bg: #1a1512;
   --border: #3a2f22;
   --radius: 10px;
@@ -23,7 +27,12 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg-0) 70%);
+  background:
+    radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg-0) 60%, #000 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");
+  background-repeat: no-repeat, repeat;
+  background-size: cover, 120px 120px;
+  background-attachment: fixed, fixed;
   color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
 }
@@ -138,6 +147,11 @@ html, body {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6));
+  transition: filter 0.2s ease;
+}
+
+.throne-btn:hover .throne-svg {
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.6)) drop-shadow(0 0 18px rgba(201,162,39,0.55));
 }
 
 .throne-halo {
@@ -205,6 +219,33 @@ html, body {
   100% { opacity: 0; transform: translate(-50%, -60px); }
 }
 
+.lightning-bolt {
+  position: absolute;
+  top: -30px;
+  width: 26px;
+  height: 100px;
+  color: #cdeeff;
+  filter: drop-shadow(0 0 6px #7fd7ff) drop-shadow(0 0 16px #3aa9ff);
+  transform-origin: top center;
+  transform: translateX(-50%) rotate(var(--rot, 0deg));
+  animation: lightningFlash 0.35s ease-out forwards;
+  pointer-events: none;
+}
+
+.lightning-bolt svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes lightningFlash {
+  0%   { opacity: 0;   transform: translateX(-50%) rotate(var(--rot, 0deg)) scaleY(0.5); }
+  12%  { opacity: 1;   transform: translateX(-50%) rotate(var(--rot, 0deg)) scaleY(1.08); }
+  28%  { opacity: 0.3; }
+  42%  { opacity: 1; }
+  100% { opacity: 0;   transform: translateX(-50%) rotate(var(--rot, 0deg)) scaleY(1); }
+}
+
 /* ---------- Tabs ---------- */
 
 .tabs {
@@ -265,8 +306,20 @@ html, body {
 .card[data-house="lannister"] { border-left-color: var(--lannister); }
 .card[data-house="targaryen"] { border-left-color: var(--targaryen); }
 .card[data-house="nightswatch"] { border-left-color: var(--nightswatch); }
+.card[data-house="baratheon"] { border-left-color: var(--baratheon); }
+.card[data-house="tyrell"] { border-left-color: var(--tyrell); }
+.card[data-house="greyjoy"] { border-left-color: var(--greyjoy); }
+.card[data-house="martell"] { border-left-color: var(--martell); }
 
 .card.disabled { opacity: 0.55; }
+
+.house-card.locked { opacity: 0.6; }
+.house-card.recruited {
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.1), transparent);
+}
+.house-card.recruited .owned {
+  color: var(--gold-bright);
+}
 
 .card-icon {
   width: 40px;
@@ -337,6 +390,168 @@ html, body {
 
 .buy-btn.purchased {
   background: var(--bg-2);
+  color: var(--ink-dim);
+}
+
+/* ---------- Дома и Пробуждение ---------- */
+
+.awaken-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+.awaken-label {
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  margin: 0 0 8px;
+}
+
+.progress-track {
+  height: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0 0 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 0.3s ease;
+}
+
+.awaken-progress {
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  margin: 0 0 12px;
+}
+
+.awaken-complete {
+  color: var(--gold-bright);
+  font-style: italic;
+  text-align: center;
+  padding: 16px;
+}
+
+.seal-btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 50px;
+  border: 2px solid #6b1414;
+  background: radial-gradient(circle at 30% 30%, #9c2b2b, #5c1010 70%);
+  color: #f4dfa8;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.15),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.seal-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.seal-btn:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+/* ---------- Оверлей выбора Дома ---------- */
+
+.house-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 4, 3, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.house-overlay.hidden {
+  display: none;
+}
+
+.overlay-panel {
+  max-width: 760px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+
+.overlay-panel h2 {
+  color: var(--gold-bright);
+  margin: 0 0 8px;
+}
+
+.overlay-subtitle {
+  color: var(--ink-dim);
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  margin: 0 0 20px;
+}
+
+.overlay-houses-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.house-pick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: var(--bg-1);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 12px;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.house-pick-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.house-pick-card .card-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.pick-name {
+  font-weight: bold;
+}
+
+.pick-tagline {
+  font-style: italic;
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+}
+
+.pick-desc {
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
   color: var(--ink-dim);
 }
 
