@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Железный Трон — кликер</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 6 L38 22 L54 14 L46 30 L58 34 L42 40 L48 56 L32 46 L16 56 L22 40 L6 34 L18 30 L10 14 L26 22 Z" fill="currentColor"/>
+      </svg>
+      <span>Железный Трон</span>
+    </div>
+    <div class="stats">
+      <div class="stat currency">
+        <span id="currency-value">0</span>
+        <small>Власти</small>
+      </div>
+      <div class="stat rate">
+        <span id="rate-value">0</span>
+        <small>Власти / сек</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="game">
+
+    <section class="throne-area">
+      <button id="throne-btn" class="throne-btn" aria-label="Кликнуть по Железному Трону" title="Кликните по трону, чтобы получить Власть">
+        <svg viewBox="0 0 300 320" class="throne-svg" aria-hidden="true">
+          <circle cx="150" cy="160" r="145" class="throne-halo"/>
+          <g class="throne-blades">
+            <path d="M150 20 L158 140 L142 140 Z"/>
+            <path d="M90 40 L128 148 L108 156 Z"/>
+            <path d="M210 40 L192 156 L172 148 Z"/>
+            <path d="M50 80 L108 168 L86 182 Z"/>
+            <path d="M250 80 L214 182 L192 168 Z"/>
+            <path d="M35 140 L100 200 L78 214 Z"/>
+            <path d="M265 140 L222 214 L200 200 Z"/>
+          </g>
+          <path class="throne-seat" d="M95 150 L205 150 L215 300 L85 300 Z"/>
+          <path class="throne-armrest" d="M85 190 L60 190 L60 260 L85 260 Z"/>
+          <path class="throne-armrest" d="M215 190 L240 190 L240 260 L215 260 Z"/>
+          <path class="throne-back" d="M110 150 L190 150 L182 40 L118 40 Z"/>
+        </svg>
+        <span class="throne-hint">Нажмите на трон</span>
+      </button>
+      <div id="floaters" class="floaters"></div>
+      <p class="click-power">Сила клика: <strong id="click-power-value">1</strong> Власти</p>
+    </section>
+
+    <aside class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="generators" role="tab" aria-selected="true">Приближённые</button>
+        <button class="tab-btn" data-tab="upgrades" role="tab" aria-selected="false">Указы</button>
+      </div>
+
+      <div id="tab-generators" class="tab-content active">
+        <div id="generators-list" class="cards-list"></div>
+      </div>
+
+      <div id="tab-upgrades" class="tab-content">
+        <div id="upgrades-list" class="cards-list"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <button id="reset-btn" class="reset-btn">Сбросить прогресс</button>
+    <span class="footer-note">Фан-проект по мотивам «Игры престолов». Прогресс сохраняется автоматически в этом браузере.</span>
+  </footer>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
